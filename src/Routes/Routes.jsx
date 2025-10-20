@@ -25,7 +25,7 @@ export const router = createBrowserRouter([
                 index: true,
                 path:"/",
                 Component: Home,
-                loader:()=>fetch('./booksData.json'),
+                loader:()=>fetch('/booksData.json'),
             },
             {
                 path: '/about',
@@ -34,18 +34,23 @@ export const router = createBrowserRouter([
             {
                 path: '/apps',
                 Component:Apps,
-                loader:()=>fetch('./booksData.json'),
+                loader:()=>fetch('/booksData.json'),
             },
             {
                 path: '/readList',
-                loader:()=>fetch('./booksData.json'),
+                loader:()=>fetch('/booksData.json'),
                 Component:ReadList
             },
             {
                 path: '/bookDetails/:id',
-                loader:()=>fetch('./booksData.json'),
+                loader:()=>fetch('/booksData.json'),
                 Component:BookDetails
-            }
+            },
+            {
+                path: '/apps',
+                Component: Books,
+                loader: () => fetch('/booksData.json'),
+}
       ]
     },
 ]);

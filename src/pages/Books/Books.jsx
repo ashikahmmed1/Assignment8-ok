@@ -8,7 +8,7 @@ const  Books = ({data}) => {
     const term = search.trim().toLocaleLowerCase()
     const searchedProducts = term
     ? allBooks.filter(allBooks =>
-        allBooks.name.toLocaleLowerCase().includes(term)
+        allBooks?.bookName?.toLocaleLowerCase().includes(term)
       )
     : allBooks 
     

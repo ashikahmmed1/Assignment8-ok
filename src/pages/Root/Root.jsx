@@ -2,6 +2,7 @@ import React from 'react';
 import Navbar from '../../components/Header/Navbar';
 import { Outlet, useNavigate } from 'react-router';
 import Footer from '../../components/Footer/Footer';
+import ButtomLink from '../ButtomLink/ButtomLink';
 
 const Root = () => {
     const navigation = useNavigate()
@@ -13,7 +14,7 @@ const Root = () => {
             <Loading /> : <Outlet />}
             {/* <Outlet></Outlet> */}
             <div className='lg:items-center flex sm: justify-center items-center my-7'>
-                <button className="btn btn-outline btn-secondary text-blue-500 bg-gray-300">Secondary</button>
+                <ButtomLink></ButtomLink>
             </div>
             <Footer></Footer>
         </div>

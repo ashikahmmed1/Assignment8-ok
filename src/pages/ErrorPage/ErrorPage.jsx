@@ -1,9 +1,9 @@
 import React from 'react';
-
+import ErrorPages from "../../assets/error-404.png"
 const ErrorPage = () => {
     return (
         <div>
-            <h1>Page not found</h1>
+            <h1>{ErrorPages}</h1>
         </div>
     );
 };
