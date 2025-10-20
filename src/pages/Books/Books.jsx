@@ -1,29 +1,49 @@
 import React, {Suspense, useEffect, useState } from 'react';
-import Book from '../Book/Book';
+import About from '../About/About';
 
 
-const Books = ({data}) => {
+const  Books = ({data}) => {
     const [allBooks, setAllBooks] = useState([]);
-
+    const [search, setSearch] = useState('')
+    const term = search.trim().toLocaleLowerCase()
+    const searchedProducts = term
+    ? allBooks.filter(allBooks =>
+        allBooks.name.toLocaleLowerCase().includes(term)
+      )
+    : allBooks 
+    
     useEffect(() => {
         fetch("booksData.json")
             .then(res => res.json())
             .then(data => {
-            setAllBooks(data)
+                const featuredData = data.slice(0, 20)
+            setAllBooks(featuredData)
         })
-    },[])
+    },[data])
 
-    // const bookPromise=fetch('./booksData.json').then(res=>res.json())
 
-   
-
+ console.log(allBooks)
     return (
         <div>
-            <h1 className=' text-3xl text-center p-6'>Books</h1>
+           <div>
+             <h1 className=' text-4xl font-bold text-center p-6'>Our All Applications</h1>
+            <h1 className=' text-2xl font-normal text-center mb-15'>Explore All Apps on the Market developed by us. We code for Millions</h1>
+            <div className='flex justify-between'>
+                <h1 className='text-2xl font-medium'>
+                    <span>({searchedProducts.length})</span> Apps Found </h1>
+                <label className='input'>
+                    <input 
+                    value={search}
+                    onChange={(e)=> setSearch(e.target.value)} 
+                    type='search' 
+                    placeholder='Search Apps' /> 
+                </label>
+            </div>
+           </div>
             <Suspense fallback={<span>loading......</span>}>
-                <div className='grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5'>
+                <div className='grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5'>
                 {
-                    allBooks?.map((singleBook)=><Book key={singleBook.bookId} singleBook={singleBook}></Book>)
+                    searchedProducts?.map((singleBook)=><About key={singleBook.bookId} singleBook={singleBook}></About>)
                }
                 </div>
            </Suspense>

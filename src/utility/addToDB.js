@@ -1,32 +1,12 @@
-const getStoredBook = () => {
-    
-    const storedBookSTR = localStorage.getItem("readList");
+export const getStoredBook = () => {
+  const stored = localStorage.getItem("installedBooks");
+  return stored ? JSON.parse(stored) : [];
+};
 
-    if (storedBookSTR) {
-        const storedBookData = JSON.parse(storedBookSTR);
-        return storedBookData;
-    }
-    else {
-        return [];
-    }
-
-}
-
-const addToStoredDB = (id) => {
-    
-    const storedBookData = getStoredBook();
-
-    if (storedBookData.includes(id)) {
-        console.log("hello")
-        alert("bhai ei id already exist ")
-    }
-    else {
-        storedBookData.push(id);
-        const data = JSON.stringify(storedBookData);
-        localStorage.setItem("readList",data)
-
-    }
-
-}
-
-export { addToStoredDB,getStoredBook };
+export const saveToDB = (id) => {
+  const stored = getStoredBook();
+  if (!stored.includes(id.toString())) {
+    stored.push(id.toString());
+    localStorage.setItem("installedBooks", JSON.stringify(stored));
+  }
+};

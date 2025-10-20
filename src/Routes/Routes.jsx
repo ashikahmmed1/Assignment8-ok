@@ -8,6 +8,9 @@ import Home from '../pages/Home/Home';
 import About from '../pages/About/About';
 import BookDetails from '../pages/BookDetails/BookDetails';
 import ReadList from '../pages/ReadList/ReadList';
+import LodingSpiner from '../components/LoadingSpinner/LoadingSpinner';
+import Apps from '../pages/Apps/Apps';
+import Books from '../pages/Books/Books';
 
 
 export const router = createBrowserRouter([
@@ -15,21 +18,27 @@ export const router = createBrowserRouter([
       path: "/",
         Component: Root,
         errorElement: <ErrorPage></ErrorPage>,
+        hydrateFallbackElement: <LodingSpiner/>,
         
         children: [
             {
                 index: true,
                 path:"/",
                 Component: Home,
-                loader:()=>fetch('booksData.json'),
+                loader:()=>fetch('./booksData.json'),
             },
             {
                 path: '/about',
-                Component:About
+                Component:Books
             },
             {
-                path: 'readList',
-                loader:()=>fetch('booksData.json'),
+                path: '/apps',
+                Component:Apps,
+                loader:()=>fetch('./booksData.json'),
+            },
+            {
+                path: '/readList',
+                loader:()=>fetch('./booksData.json'),
                 Component:ReadList
             },
             {

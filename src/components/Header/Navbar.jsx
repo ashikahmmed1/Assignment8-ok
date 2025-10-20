@@ -1,11 +1,13 @@
 import React from "react";
 import { Link, NavLink } from "react-router";
+import logosImage from "../../assets/logo.png";
+import { FaGithub } from "react-icons/fa";
 
 const Navbar = () => {
     const links = <>
         <Link to='/'><li className="m-2">Home</li></Link>
-      <Link to='/about'><li className="m-2">about</li></Link>
-      <Link to='/readList'><li className="m-2">ReadList</li></Link>
+      <Link to='/about'><li className="m-2">Apps</li></Link>
+      <Link to='/readList'><li className="m-2">Installation</li></Link>
     </>
   return (
     <div className="navbar bg-base-100 shadow-sm">
@@ -30,12 +32,17 @@ const Navbar = () => {
           </div>
           <ul
             tabIndex={0}
-            className="menu menu-sm dropdown-content bg-base-100 rounded-box z-1 mt-3 w-52 p-2 shadow"
+            className="menu menu-sm dropdown-content bg-base-100 
+            rounded-box z-1 mt-3 w-52 p-2 shadow"
           >
             {links}
           </ul>
         </div>
-        <a className="btn btn-ghost text-xl">Boi POka</a>
+        <div className="flex gap-0">
+          <img className="w-[35px] h-[35-px]" src={logosImage} alt="" />
+          <Link to='/'><li className="btn btn-ghost text-xl">HERO.IO</li></Link>
+        </div>
+        
       </div>
       <div className="navbar-center hidden lg:flex">
         <ul className="menu menu-horizontal px-1">
@@ -43,7 +50,15 @@ const Navbar = () => {
         </ul>
       </div>
       <div className="navbar-end">
-        <a className="btn">Button</a>
+        <button
+      className="flex items-center gap-2 bg-gradient-to-r from-purple-500 
+      to-indigo-500 text-white font-medium px-4 py-2 rounded-lg 
+        shadow-md hover:opacity-90 transition-all duration-200"
+      onClick={() => window.open("https://github.com/ashikahmmed1", "_blank")}
+    >
+      <FaGithub className="text-lg" />
+      Contribute
+    </button>
       </div>
     </div>
   );

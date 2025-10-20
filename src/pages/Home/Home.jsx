@@ -1,16 +1,18 @@
 import React from 'react';
 import Banner from '../../components/Banner/Banner';
 import Books from '../Books/Books';
-import { useLoaderData } from 'react-router';
+import { useLoaderData } from 'react-router'
+import HomeCart from '../HomeCard/HomeCard';
 
 
 const Home = () => {
     const data = useLoaderData();
-    console.log(data)
+    const featuredData = data.slice(0, 10)
+    console.log(featuredData)
     return (
         <div>
             <Banner></Banner>
-            <Books data={data}></Books>
+            <HomeCart data={data}></HomeCart>
         </div>
     );
 };
